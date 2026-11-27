@@ -134,6 +134,33 @@ class ModelTest {
     }
 
     @Test
+    void firstReservationIsTheOldestNotTheFirstAdded() {
+        Member teacher = new TeacherMember("T-01", "Teacher 1", "t1@example.org", "Computer Science");
+        Reservation late = student.reserve(book, DAY.plusDays(5));   // ajoutée en premier, mais plus récente
+        Reservation early = teacher.reserve(book, DAY);              // ajoutée en second, mais plus ancienne
+        assertSame(early, book.firstReservation());
+        assertEquals(List.of(early, late), book.getReservations());
+        assertSame(teacher, book.firstReservation().getMember());
+    }
+
+    @Test
+    void reservationsWithTheSameDateKeepArrivalOrder() {
+        Member teacher = new TeacherMember("T-01", "Teacher 1", "t1@example.org", "Computer Science");
+        Reservation r1 = student.reserve(book, DAY);
+        Reservation r2 = teacher.reserve(book, DAY);
+        assertEquals(List.of(r1, r2), book.getReservations());
+        assertSame(r1, book.firstReservation());
+    }
+
+    @Test
+    void reservationKnowsItsBook() {
+        Reservation r = student.reserve(book, DAY);
+        assertSame(book, r.getBook());
+        assertTrue(book.getReservations().contains(r));
+        assertSame(r, book.firstReservation());
+    }
+
+    @Test
     void onlyAnAvailableCopyCanBeMarkedLost() {
         Copy other = new Copy("C-002", book);
         student.borrow(other, DAY);
@@ -172,6 +199,7 @@ class ModelTest {
         assertEquals(0, book.availableCopies());
 
         assertSame(r, book.firstReservation());
+        assertSame(book, r.getBook());
         assertSame(teacher, r.getMember());
         assertEquals(List.of(r), teacher.getReservations());
         assertEquals(DAY.plusDays(1), r.getDate());

@@ -27,4 +27,4 @@ In Java the class of an object is fixed for its whole life: a `StudentMember` ca
 f                
 
 
-Bidirectional: Author–Book, Copy–Book, Copy–Loan, Member–Loan, Member–Reservation. Unidirectional: Book → Reservation (see the navigability table). Cost: both ends must be updated together or the objects become inconsistent; more fields and more code; stronger coupling between the classes; risk of infinite loops in `toString`, `equals` or serialization; and operations that update the other end must be protected (package visibility).
+Bidirectional: Author–Book, Copy–Book, Copy–Loan, Member–Loan, Member–Reservation, Book–Reservation (all associations of the model). Cost: both ends must be updated together or the objects become inconsistent; more fields and more code; stronger coupling between the classes; risk of infinite loops in `toString`, `equals` or serialization; and operations that update the other end must be protected (package visibility).

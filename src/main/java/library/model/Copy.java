@@ -48,7 +48,7 @@ public class Copy {
         return Collections.unmodifiableList(loans);
     }
 
-    // méthodes "package" : réservées à Loan
+
     void addLoan(Loan loan) {
         loans.add(loan);
     }

@@ -55,6 +55,8 @@ class Book {
   + firstReservation() : Reservation
   + getAuthors() : List<Author>
   + getCopies() : List<Copy>
+  + getReservations() : List<Reservation>
+  ~ addReservation(r : Reservation)
 }
 class Author {
   - name : String
@@ -63,6 +65,10 @@ class Author {
 }
 class Reservation {
   - date : LocalDate
+  ~ Reservation(member : Member, book : Book, date : LocalDate)
+  + getMember() : Member
+  + getBook() : Book
+  + getDate() : LocalDate
 }
 
 Member <|-- StudentMember
@@ -73,7 +79,7 @@ Loan "loans 0..*" <--> "copy 1" Copy
 Copy "copies 0..*" <--> "book 1" Book
 Book "books 1..*" <--> "authors 1..*" Author
 Member "member 1" <--> "reservations 0..*" Reservation
-Book "book 1" --> "reservations 0..*" Reservation
+Book "book 1" <--> "reservations 0..*" Reservation
 
 Copy ..> CopyStatus
 @enduml

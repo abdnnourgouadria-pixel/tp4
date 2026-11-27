@@ -9,7 +9,7 @@ tp4-library-model/
 ├── run-tests.sh / run-tests.bat    run all tests (needs JDK 17+ and Maven)
 ├── src/main/java/library/model/    Author, Book, Copy, CopyStatus, Loan, Member,
 │                                   Reservation, StudentMember, TeacherMember
-├── src/test/java/library/model/    ModelTest.java (13 tests, Part E.1 included)
+├── src/test/java/library/model/    ModelTest.java (16 tests, Part E.1 included)
 ├── diagrams/                       library-model / library-design / object-diagram
 │                                   (.puml source + .png export of each)
 └── docs/
